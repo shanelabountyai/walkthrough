@@ -1,5 +1,31 @@
 # NEXT
 
+## ▶ 2026-12-03: portfolio pack PR open (branch `portfolio-pack/2026-12-03`, docs only; Claude, unattended)
+**Pack:** `docs/DEMO.md` (At a glance + 14 stops, office and technician), `docs/BRIEF.md` (exec brief),
+`docs/COST.md` (measured CI figures, limits, not measured), `docs/LINKEDIN_DRAFTS.md` (two drafts on D-10 and D-41,
+Drafted, unposted), `docs/RELEASE_NOTES.md` (Phase 0, PRs #1 to #8, all "Not deployed"). Decisions D-59 to D-64.
+No code, test, seed, schema, config, dependency or CI change.
+**Claims checked:** every PR number, merge commit and date with `gh api .../pulls/<n>` and `git log --first-parent main`;
+CI results, durations and test counts from check runs and the job log of run 44542563270 (`8b74c65`); a fresh
+reviewer agent checked about 190 claims against code, tests, decisions and git: 4 wrong, 7 overstated, 3
+unverifiable, all fixed or reworded (the wrong ones: v1.6.6 is not `security:`, the photo button reads "Take or add a
+photo", not every Playwright test uses the owner, one integration test does render the office conflict banner).
+**Not verified:** no stop has been clicked through by Shane; the technician view (`member@acme.demo.test`) has no
+browser test; the office page's who/when, sync history and "Resolve in the field app" link, and the PDF's result line,
+have no test; Vercel was not checked (not allowed in this run): "not deployed" rests on 0 GitHub deployments and 0
+commit statuses on `8b74c65`.
+**Gate (sandbox, Postgres 16 with migrations applied by psql, `npm ci` with a stub schema-engine path, D-60):**
+`npm ci` exit 0 (first try failed: binaries.prisma.sh 403); `npm run lint` exit 0; `npm run typecheck` exit 0;
+`npm test` exit 1: 62 files, 512 passed, 4 failed, 28 skipped. The 4 failures are all `tests/invariants/inv-34-export.test.ts`
+(export status "failed" instead of "ready"), the same 4 the design pass saw in its sandbox on an untouched branch;
+CI on `main` passed them. This PR changes only Markdown. Not run: build, Playwright, drift, check-modules (CI runs them).
+`npm audit` after `npm ci` reported 11 vulnerabilities (7 moderate, 3 high, 1 critical); not investigated in a docs run.
+**You:**
+- Click through `docs/DEMO.md` (start with stops 2, 3 and 10; do stop 11 before "Keep").
+- Read `docs/BRIEF.md`.
+- Edit both drafts in `docs/LINKEDIN_DRAFTS.md` (fill or cut the bracketed lines) before posting.
+- Merge or not; this PR was opened as a draft and not merged.
+
 ## ▶ 2026-11-18: Walkthrough design pass PR open (branch `design/impl`, docs/design/RUN.md; Claude, unattended)
 **Built:** the Claude Design look on every Walkthrough screen: field list, checklist runner and conflict picker
 (`/field`), office inspections list, inspection detail, templates, template versions, org home, landing page, and the
